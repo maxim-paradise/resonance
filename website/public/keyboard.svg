@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 580" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="top" x2="0.05" y2="1">
+      <stop stop-color="#343337"/>
+      <stop offset="1" stop-color="#121215"/>
+    </linearGradient>
+    <g id="key">
+      <rect x="3" y="5" width="93" height="93" rx="13" fill="#060608"/>
+      <rect x="4" y="3" width="91" height="86" rx="11" fill="url(#top)" stroke="#4f4f54" stroke-width="2"/>
+    </g>
+    <g id="five">
+      <use href="#key"/><use href="#key" x="100"/><use href="#key" x="200"/><use href="#key" x="300"/><use href="#key" x="400"/>
+    </g>
+    <g id="ten">
+      <use href="#five"/><use href="#five" x="500"/>
+    </g>
+    <g id="short">
+      <use href="#ten"/><use href="#key" x="1000"/><use href="#key" x="1100"/><use href="#key" x="1200"/>
+    </g>
+  </defs>
+  <g transform="scale(1 .8)">
+    <use href="#key" transform="scale(1.5 1)"/>
+    <use href="#short" x="150"/><use href="#key" transform="translate(1450) scale(.5 1)"/>
+  </g>
+  <g transform="translate(0 80)">
+    <use href="#short"/><use href="#key" transform="translate(1300) scale(2 1)"/>
+  </g>
+  <g transform="translate(0 180)">
+    <use href="#key" transform="scale(1.5 1)"/><use href="#ten" x="150"/>
+    <use href="#key" x="1150"/><use href="#key" x="1250"/><use href="#key" transform="translate(1350) scale(1.5 1)"/>
+  </g>
+  <g transform="translate(0 280)">
+    <use href="#key" transform="scale(1.75 1)"/><use href="#ten" x="175"/><use href="#key" x="1175"/>
+    <use href="#key" transform="translate(1275) scale(2.25 1)"/>
+  </g>
+  <g transform="translate(0 380)">
+    <use href="#key" transform="scale(2.25 1)"/><use href="#ten" x="225"/>
+    <use href="#key" transform="translate(1225) scale(2.75 1)"/>
+  </g>
+  <g transform="translate(0 480)">
+    <use href="#key"/><use href="#key" x="100"/><use href="#key" x="200"/>
+    <use href="#key" transform="translate(300) scale(1.25 1)"/>
+    <use href="#key" transform="translate(425) scale(5.5 1)"/>
+    <use href="#key" transform="translate(975) scale(1.25 1)"/>
+    <use href="#key" x="1100"/><use href="#key" x="1200"/>
+    <use href="#key" transform="translate(1300) scale(1 .48)"/>
+    <use href="#key" transform="translate(1300 51) scale(1 .48)"/>
+    <use href="#key" x="1400"/>
+  </g>
+  <g font-family="Arial,sans-serif" font-size="29" text-anchor="middle" fill="#dbdbe0">
+    <text x="48 148 248 348 448 548 648 748 848 948 1048 1148" y="137">1234567890−+</text>
+    <text x="200 300 400 500 600 700 800 900 1000 1100 1200 1300" y="238">QWERTYUIOP[]</text>
+    <text x="225 325 425 525 625 725 825 925 1025" y="338">ASDFGHJKL</text>
+    <text x="275 375 475 575 675 775 875 975 1075 1175" y="438">ZXCVBNM,./</text>
+    <g font-size="20" opacity=".8">
+      <text x="60" y="46">esc</text>
+      <text x="90" y="440">shift</text>
+      <text x="1400" y="340">return</text>
+      <text x="1390" y="140">delete</text>
+    </g>
+  </g>
+</svg>

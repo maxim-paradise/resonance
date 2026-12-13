@@ -1,0 +1,9 @@
+# Site assets
+
+- The layout, daylight meadow (`day.webp`), evening scene (`dusk.webp`), white mark and the six localized player views (`s_home_*`, `s_warm_*`, `s_audio_*`) come from the supplied `resonance-site` project. They are used here as provided. The interface scenes include sample playlists and track names. The social preview is rendered from this page.
+- The main preview is the full `cap_home.png` screenshot from the supplied project, encoded as `resonance-home.webp` and `resonance-home-small.webp`. It shows the English desktop interface, including the original playlists and cover art.
+- The favicon and source icons come from [Resonance assets](https://github.com/BohdanKrakoviatskyi/Resonance/tree/d12c19d13ddf3b9f767efed92cb2add89f795e72/src/assets). Third-party artwork and trademarks belong to their respective owners.
+- The bubbles use a procedural sphere surface with the daytime illustration as an environment map. The turntable, vinyl sleeve, laptops, sun, clouds, stars and particles are drawn in CSS, SVG and JavaScript. The sunset and night scenes use different light treatments over the same evening landscape.
+- Lunar image courtesy of NASA's Scientific Visualization Studio, Ernie Wright, [Moon Phase and Libration, 2025](https://svs.gsfc.nasa.gov/5415/). The original [frame 0120](https://svs.gsfc.nasa.gov/vis/a000000/a005400/a005415/frames/730x730_1x1_30p/moon.0120.jpg) is stored locally as `public/moon.jpg`. CSS adjusts its orientation and brightness and adds the surrounding glow.
+- The silent lyrics animation uses original lines in both languages.
+- The variable [Cormorant Garamond](public/fonts/cormorant-garamond-LICENSE.txt) and [Inter](public/fonts/inter-LICENSE.txt) fonts are self-hosted under the SIL Open Font License 1.1. The Latin and Cyrillic subsets come from Fontsource packages `@fontsource-variable/cormorant-garamond@5.3.1` and `@fontsource-variable/inter@5.3.2`.

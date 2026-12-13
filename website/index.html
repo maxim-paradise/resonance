@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{title}}</title>
+    <meta name="description" content="{{description}}" />
+    <meta name="theme-color" content="#376fbd" />
+    <link rel="icon" type="image/png" href="./icon.png" />
+    <link rel="canonical" href="https://bohdankrakoviatskyi.github.io/Resonance/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="{{title}}" />
+    <meta property="og:description" content="{{description}}" />
+    <meta property="og:url" content="https://bohdankrakoviatskyi.github.io/Resonance/" />
+    <meta property="og:image" content="https://bohdankrakoviatskyi.github.io/Resonance/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="{{title}}" />
+    <meta name="twitter:description" content="{{description}}" />
+    <meta name="twitter:image" content="https://bohdankrakoviatskyi.github.io/Resonance/og.png" />
+    <link
+      rel="preload"
+      href="./fonts/cormorant-garamond-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="preload" href="./day.webp" as="image" />
+    <link rel="preload" href="./fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./main.js"></script>
+  </head>
+  <body>
+    <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7" /></symbol>
+      <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></symbol>
+      <symbol id="get" viewBox="0 0 24 24">
+        <path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4" />
+      </symbol>
+      <symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6" /></symbol>
+      <symbol id="cross" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19" /></symbol>
+      <symbol id="windows" viewBox="0 0 24 24">
+        <path fill="currentColor" stroke="none" d="M2 2h9v9H2zm11 0h9v9h-9zM2 13h9v9H2zm11 0h9v9h-9z" />
+      </symbol>
+      <symbol id="apple" viewBox="0 0 24 24">
+        <path
+          fill="currentColor"
+          stroke="none"
+          d="M16.8 1c.2 2.5-2.1 5.3-4.8 5.1C11.8 3.9 14.1 1.2 16.8 1Zm4.8 16.3c-.6 2-2.7 5.7-4.8 5.7-1.4 0-2.2-1-4.2-1-1.9 0-2.9 1-4.2 1-2.4 0-6-5.8-6-10.4C2.4 8.5 5 6 8.3 6c1.7 0 3 1.1 4.1 1.1 1 0 2.9-1.3 4.9-1.2 1.7.1 3.1.9 4.1 2.3-3.5 2-3.9 7.1.2 9.1Z"
+        />
+      </symbol>
+      <symbol id="linux" viewBox="0 0 24 24">
+        <path
+          d="M6.2 15c.2-4.3 2.3-5.4 2.3-9A3.8 3.8 0 0 1 16 6c0 3 2.5 4.2 2.5 9m-8 5h3M3 19l1-3 3-1 3.5 5-1.5 2-6-2zm18 0-1-3-3-1-3.5 5 1.5 2 6-2zM10 9l2 1 2-1-2-1zm.5-3v.2m3-.2v.2"
+        />
+      </symbol>
+    </svg>
+    <nav class="top" data-label="navigation">
+      <div class="wrap">
+        <a class="brand" href="#top"><img src="./mark.png" width="26" height="18" alt="" />Resonance</a>
+        <div class="links" id="nav">
+          <a href="#features" data-t="features"></a>
+          <a href="#sound" data-t="nSound"></a>
+          <a href="#lyrics" data-t="nLyrics"></a>
+          <a href="#look" data-t="nLook"></a>
+          <a href="{{repo}}"
+            >GitHub <svg aria-hidden="true"><use href="#out" /></svg
+          ></a>
+        </div>
+        <div class="right">
+          <button class="lang" data-label="switchLanguage">RU</button>
+          <a class="btn" href="#download" data-t="nDl"></a>
+          <button class="menu" aria-controls="nav" aria-expanded="false" data-label="menu">
+            <i></i><i></i>
+          </button>
+        </div>
+      </div>
+    </nav>
+    <main>
+      <header class="hero" id="top">
+        <div class="sky-wrap" aria-hidden="true"><div class="sky"></div></div>
+        <div class="air" aria-hidden="true"></div>
+        <canvas id="pollen" aria-hidden="true"></canvas>
+        <div class="in wrap">
+          <a class="pill a" style="--d: 0" href="{{repo}}"
+            ><b data-t="pillA"></b><i></i><span data-t="pillB"></span><span aria-hidden="true">→</span></a
+          >
+          <h1 class="split" data-t="h1"></h1>
+          <p class="sub a" style="--d: 2" data-t="hSub"></p>
+          <div class="cta a" style="--d: 3">
+            <a class="btn p mag" id="installer" href="#download"
+              ><svg aria-hidden="true"><use href="#get" /></svg><span data-t="dlFree"></span
+            ></a>
+          </div>
+          <div class="win" id="win">
+            <button class="shot" data-label="enlarge" aria-haspopup="dialog">
+              <img
+                src="./resonance-home.webp"
+                srcset="./resonance-home-small.webp 968w, ./resonance-home.webp 1936w"
+                sizes="(max-width: 760px) 96vw, (max-width: 1230px) 90vw, 1090px"
+                width="1936"
+                height="1048"
+                data-alt="mainScreen"
+                fetchpriority="high"
+              />
+              <span class="zoom"
+                ><svg aria-hidden="true"><use href="#expand" /></svg
+              ></span>
+            </button>
+          </div>
+        </div>
+      </header>
+      <dialog data-label="enlarge">
+        <div><img alt="" /></div>
+        <button data-label="close">
+          <svg aria-hidden="true"><use href="#cross" /></svg>
+        </button>
+      </dialog>
+      <section class="src" id="features" data-label="features">
+        <div class="wrap rv">
+          <p data-t="srcP"></p>
+          <ul>
+            <li>
+              <img src="./youtube-music.svg" width="34" height="34" alt="" />YouTube Music<small
+                data-t="sL1"
+              ></small>
+            </li>
+            <li>
+              <img src="./soundcloud.svg" width="39" height="34" alt="" />SoundCloud<small
+                data-t="sL2"
+              ></small>
+            </li>
+            <li>
+              <svg aria-hidden="true" viewBox="0 0 24 24">
+                <path d="M9 18V5l12-3v13M9 9l12-3" />
+                <ellipse cx="5.75" cy="18.5" rx="3.25" ry="2.75" />
+                <ellipse cx="17.75" cy="15.5" rx="3.25" ry="2.75" /></svg
+              ><span data-t="sF"></span><small>MP3, FLAC, WAV, OGG, M4A</small>
+            </li>
+          </ul>
+        </div>
+      </section>
+      <section class="peek" id="sound">
+        <div class="g">
+          <div class="dev rv l">
+            <div class="lap mac" data-tilt>
+              <div class="lid">
+                <div class="scr">
+                  <img data-view="audio" width="1800" height="1080" data-alt="audio" loading="lazy" />
+                </div>
+              </div>
+              <div class="base" aria-hidden="true">
+                <div class="keyboard"></div>
+                <div class="touchpad"></div>
+                <div class="lip"></div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <h2 class="rv split" data-t="sT"></h2>
+            <p class="lead rv" style="--d: 1" data-t="sLd"></p>
+            <ul>
+              <li class="rv" style="--d: 2">
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M5 12l5 5L20 7" /></svg
+                ><span data-t="s1"></span>
+              </li>
+              <li class="rv" style="--d: 3">
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M5 12l5 5L20 7" /></svg
+                ><span data-t="s2"></span>
+              </li>
+              <li class="rv" style="--d: 4">
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M5 12l5 5L20 7" /></svg
+                ><span data-t="s3"></span>
+              </li>
+              <li class="rv" style="--d: 5">
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M5 12l5 5L20 7" /></svg
+                ><span data-t="s5"></span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="peek r" id="lyrics">
+        <div class="sunset" aria-hidden="true">
+          <div class="valley"></div>
+          <div class="sundown"><div class="sun"></div></div>
+        </div>
+        <div class="g">
+          <div class="dev rv r">
+            <div class="lap win" data-tilt>
+              <div class="lid">
+                <div class="scr karaoke">
+                  <div class="record" aria-hidden="true">
+                    <div class="disc"></div>
+                    <div class="sleeve"></div>
+                  </div>
+                  <div id="verse"></div>
+                  <button data-label="pauseLyrics">
+                    <svg
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                    >
+                      <path d="M3 5h14M3 19h11M16 12h5" />
+                      <path d="M3 12h8" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+              <div class="base" aria-hidden="true">
+                <div class="keyboard"></div>
+                <div class="touchpad"></div>
+                <div class="lip"></div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <h2 class="rv split" data-t="lT"></h2>
+            <p class="lead rv" style="--d: 1" data-t="lLd"></p>
+            <ul>
+              <li class="rv" style="--d: 2">
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M5 12l5 5L20 7" /></svg
+                ><span data-t="l1"></span>
+              </li>
+              <li class="rv" style="--d: 3">
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M5 12l5 5L20 7" /></svg
+                ><span data-t="l2"></span>
+              </li>
+              <li class="rv" style="--d: 4">
+                <svg
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M5 12l5 5L20 7" /></svg
+                ><span data-t="l3"></span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+      <div class="twilight">
+        <section class="look" id="look">
+          <div class="wrap">
+            <div class="head">
+              <h2 class="rv split" data-t="kT"></h2>
+              <p class="lead rv" style="--d: 1" data-t="kL"></p>
+            </div>
+            <div class="choices rv" role="group" data-label="themes">
+              <button data-cover="home" aria-pressed="true"><i></i>Violet Hours</button>
+              <button data-cover="warm" aria-pressed="false"><i></i>Low Orbit</button>
+            </div>
+            <div class="pair rv z">
+              <button class="shot" data-label="enlarge" aria-haspopup="dialog">
+                <img data-view="home" width="1800" height="1080" data-alt="home" loading="lazy" /><img
+                  aria-hidden="true"
+                  data-view="warm"
+                  width="1800"
+                  height="1080"
+                  data-alt="warm"
+                  loading="lazy"
+                /><span class="zoom"
+                  ><svg aria-hidden="true"><use href="#expand" /></svg
+                ></span>
+              </button>
+            </div>
+            <div class="opts">
+              <div class="rv" style="--d: 0">
+                <h3 data-t="o1"></h3>
+                <p data-t="o1p"></p>
+              </div>
+              <div class="rv" style="--d: 1">
+                <h3 data-t="o2"></h3>
+                <p data-t="o2p"></p>
+              </div>
+              <div class="rv" style="--d: 2">
+                <h3 data-t="o3"></h3>
+                <p data-t="o3p"></p>
+              </div>
+              <div class="rv" style="--d: 3">
+                <h3 data-t="o4"></h3>
+                <p data-t="o4p"></p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section class="why" aria-labelledby="why-heading">
+          <div class="wrap">
+            <h2 id="why-heading" class="rv split" data-t="wT"></h2>
+            <div class="rows">
+              <div class="rv">
+                <h3 data-t="w1"></h3>
+                <p data-t="w1p"></p>
+              </div>
+              <div class="rv" style="--d: 1">
+                <h3 data-t="w2"></h3>
+                <p data-t="w2p"></p>
+              </div>
+              <div class="rv" style="--d: 2">
+                <h3 data-t="w3"></h3>
+                <p data-t="w3p"></p>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+      <section class="end" id="download">
+        <div class="bg" aria-hidden="true"></div>
+        <div id="stars" aria-hidden="true"><i class="streak"></i><i class="streak"></i></div>
+        <div class="moon" aria-hidden="true">
+          <img src="./moon.jpg" alt="" width="730" height="730" loading="lazy" decoding="async" />
+        </div>
+        <div class="cirrus" aria-hidden="true"></div>
+        <canvas id="flies" aria-hidden="true"></canvas>
+        <div class="wrap in">
+          <h2 class="rv split" data-t="dT"></h2>
+          <p class="lead rv" style="--d: 1" data-t="dL"></p>
+          <div class="os rv" style="--d: 2" id="os">
+            <a class="btn g" data-os="Windows" href="{{repo}}/releases/latest"
+              ><svg aria-hidden="true"><use href="#windows" /></svg>Windows <small>x64 · .exe</small></a
+            >
+            <a class="btn g" data-os="macOS" href="{{repo}}/releases/latest"
+              ><svg aria-hidden="true"><use href="#apple" /></svg>macOS <small>Silicon · .dmg</small></a
+            >
+            <a class="btn g" data-os="Linux" href="{{repo}}/releases/latest"
+              ><svg aria-hidden="true"><use href="#linux" /></svg>Linux <small>x64 · .AppImage</small></a
+            >
+          </div>
+          <a class="apk" href="{{repo}}/releases/tag/mobile-v0.1.4"
+            ><span data-t="mobile"></span> · APK ARM64 <svg aria-hidden="true"><use href="#out" /></svg
+          ></a>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <div>
+          <div class="brand"><img src="./mark.png" width="24" height="17" alt="" />Resonance</div>
+          <p data-t="fP"></p>
+        </div>
+        <div>
+          <h3 data-t="fPr"></h3>
+          <ul>
+            <li><a href="{{repo}}">GitHub</a></li>
+            <li><a href="{{repo}}/releases" data-t="fRel"></a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 data-t="fHelp"></h3>
+          <ul>
+            <li><a href="{{repo}}/issues" data-t="fIss"></a></li>
+            <li><a href="{{repo}}/blob/main/CONTRIBUTING.md">Contributing</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 data-t="fLic"></h3>
+          <ul>
+            <li><a href="{{repo}}/blob/main/LICENSE">GPL-3.0</a></li>
+          </ul>
+        </div>
+        <div class="bt">
+          <span>© 2026 ifritov-dev, maxim-paradise, BohdanKrakoviatskyi</span>
+          <div>
+            <button class="motion-button" aria-pressed="true"><i></i><span data-t="motion"></span></button
+            ><button class="lang" data-label="switchLanguage">RU</button>
+            <a href="#top" data-label="top"
+              ><svg aria-hidden="true"><use href="#arrow" /></svg
+            ></a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
