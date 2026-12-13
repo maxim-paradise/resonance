@@ -24,7 +24,7 @@ export default {
       order: 'post',
       handler(html, { bundle }) {
         // One small stylesheet, one page. Avoid a blocking request on mobile.
-        return html.replace(/<link rel="stylesheet"[^>]*href="\.\/([^"]+\.css)"[^>]*>/,
+        return html.replace(/<link rel="stylesheet"[^>]*href="[^"]*\/([^"/]+\.css)"[^>]*>/,
           (_, name) => `<style>${bundle[name].source}</style>`)
       },
     },

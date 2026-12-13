@@ -57,7 +57,7 @@ function translate() {
   for (const el of document.querySelectorAll('[data-alt]')) el.alt = t(el.dataset.alt)
   for (const button of document.querySelectorAll('.lang')) button.textContent = lang === 'ru' ? 'EN' : 'RU'
   for (const img of document.querySelectorAll('[data-view]')) {
-    img.src = './s_' + img.dataset.view + '_' + lang + '.webp'
+    img.src = import.meta.env.BASE_URL + 's_' + img.dataset.view + '_' + lang + '.webp'
   }
   for (const heading of document.querySelectorAll('.split')) {
     const title = heading.textContent
